@@ -1,0 +1,35 @@
+erDiagram
+    MOVIE ||--o{ SHOWTIME : has
+    ROOM ||--o{ SEAT : contains
+    ROOM ||--o{ SHOWTIME : hosts
+    SHOWTIME ||--o{ SHOW_SEAT : offers
+    SEAT ||--o{ SHOW_SEAT : appears_in
+    USER ||--o{ BOOKING : makes
+    SHOW_SEAT ||--o{ BOOKING : "max 1 CONFIRMED"
+    MOVIE { bigint id PK
+        string title UK
+        text description
+        int duration }
+    ROOM { bigint id PK
+        string name UK }
+    SEAT { bigint id PK
+        bigint room_id FK
+        string seat_number
+        string seat_type }
+    SHOWTIME { bigint id PK
+        bigint movie_id FK
+        bigint room_id FK
+        datetime start_time }
+    SHOW_SEAT { bigint id PK
+        bigint showtime_id FK
+        bigint seat_id FK
+        string status
+        decimal price }
+    USER { int id PK
+        string username UK
+        string password }
+    BOOKING { bigint id PK
+        int user_id FK
+        bigint showseat_id FK
+        datetime booking_time
+        string status }
