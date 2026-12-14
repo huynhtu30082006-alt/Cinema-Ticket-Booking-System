@@ -1,7 +1,8 @@
 from django.urls import path
+from . import views
 
 app_name = 'bookings'
 
 urlpatterns = [
-    # Member 4: add seat booking routes here
+        path('api/book/', views.api_book_seat, name='api_book'),
 ]
