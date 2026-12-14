@@ -1,21 +1,38 @@
 {% extends "base.html" %}
 {% block title %}{{ movie.title }} - Cinema Booking{% endblock %}
 {% block content %}
-<a href="{% url 'movies:list' %}" class="small">&larr; All movies</a>
-<div class="p-4 bg-white rounded shadow-sm mt-2">
-  <h1 class="h3">{{ movie.title }}</h1>
-  <p class="text-muted">{{ movie.duration }} minutes</p>
-  <p>{{ movie.description }}</p>
-  <h2 class="h5 mt-4">Upcoming showtimes</h2>
-  <ul class="list-group">
-    {% for s in showtimes %}
-    <li class="list-group-item d-flex justify-content-between align-items-center">
-      <span>{{ s.start_time|date:"D d/m/Y H:i" }} &middot; {{ s.room.name }}</span>
-      <a href="{% url 'showtimes:detail' s.pk %}" class="btn btn-sm btn-primary">Select seats</a>
-    </li>
-    {% empty %}
-    <li class="list-group-item text-muted">No upcoming showtimes.</li>
-    {% endfor %}
-  </ul>
-</div>
+<a href="{% url 'movies:list' %}" class="back-link">&larr; All movies</a>
+<section class="movie-detail-panel mt-3">
+    <div class="movie-art art-red detail-art" aria-hidden="true">
+        <span class="art-caption">CINEMA COLLECTION</span>
+        <svg width="90" height="90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <rect x="10" y="20" width="44" height="33" rx="4"/>
+            <path d="M10 31h44M10 20l41-10 3 10M21 17l8 10M38 13l8 10M23 37l14 7-14 7z"/>
+        </svg>
+        <span class="art-index">FEATURE FILM</span>
+    </div>
+    <div class="movie-detail-copy">
+        <span class="hero-eyebrow">MOVIE DETAILS</span>
+        <h1>{{ movie.title }}</h1>
+        <span class="movie-duration">{{ movie.duration }} minutes</span>
+        <h2 class="h5 mt-4">Synopsis</h2>
+        <p>{{ movie.description|default:"Movie information coming soon."|linebreaksbr }}</p>
+    </div>
+</section>
+<section class="mt-5" aria-labelledby="showtime-heading">
+    <h2 id="showtime-heading" class="h3">Choose a Showtime</h2>
+    <p class="text-muted">Select the date and time that suits you.</p>
+    <div class="showtime-grid">
+        {% for s in showtimes %}
+        <article class="showtime-card">
+            <div class="showtime-clock">{{ s.start_time|date:"H:i" }}</div>
+            <div class="showtime-date">{{ s.start_time|date:"D, d/m/Y" }}</div>
+            <p class="text-muted mb-3">{{ s.room.name }}</p>
+            <a href="{% url 'showtimes:detail' s.pk %}" class="btn btn-outline-light w-100">Select Seats &rarr;</a>
+        </article>
+        {% empty %}
+        <p class="catalog-empty">No upcoming showtimes for this movie.</p>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}
