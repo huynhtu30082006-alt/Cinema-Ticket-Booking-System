@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} - Cinema Booking{% endblock %}
+{% block content %}
+<a href="{% url 'movies:list' %}" class="small">&larr; All movies</a>
+<div class="p-4 bg-white rounded shadow-sm mt-2">
+  <h1 class="h3">{{ movie.title }}</h1>
+  <p class="text-muted">{{ movie.duration }} minutes</p>
+  <p>{{ movie.description }}</p>
+  <h2 class="h5 mt-4">Upcoming showtimes</h2>
+  <ul class="list-group">
+    {% for s in showtimes %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ s.start_time|date:"D d/m/Y H:i" }} &middot; {{ s.room.name }}</span>
+      <a href="{% url 'showtimes:detail' s.pk %}" class="btn btn-sm btn-primary">Select seats</a>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">No upcoming showtimes.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

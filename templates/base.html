@@ -13,9 +13,18 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="{% url 'home' %}">Cinema Booking</a>
-            <div class="navbar-nav ms-auto">
+            <div class="navbar-nav ms-auto flex-row align-items-center gap-3">
+                <a class="nav-link" href="{% url 'movies:list' %}">Movies</a>
+                <a class="nav-link" href="{% url 'showtimes:list' %}">Showtimes</a>
                 {% if user.is_authenticated %}
-                    <span class="navbar-text text-light me-3">{{ user.username }}</span>
+                    <span class="navbar-text text-light">{{ user.username }}</span>
+                    <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-outline-light" type="submit">Logout</button>
+                    </form>
+                {% else %}
+                    <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+                    <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
                 {% endif %}
             </div>
         </div>

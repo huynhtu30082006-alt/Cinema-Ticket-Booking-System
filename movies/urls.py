@@ -1,7 +1,12 @@
 from django.urls import path
 
-app_name = 'movies'
+from . import views
+
+app_name = "movies"
 
 urlpatterns = [
-    # Member 3: add movie list / detail routes here
+    path("", views.movie_list, name="list"),
+    path("<int:pk>/", views.movie_detail, name="detail"),
+    path("api/", views.api_movie_list, name="api_list"),
+    path("api/<int:pk>/", views.api_movie_detail, name="api_detail"),
 ]
