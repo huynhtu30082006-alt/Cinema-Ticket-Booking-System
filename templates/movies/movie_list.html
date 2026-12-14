@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Movies - Cinema Booking{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Now showing</h1>
+<div class="row g-3">
+  {% for movie in movies %}
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 card-title">{{ movie.title }}</h2>
+        <p class="text-muted small mb-2">{{ movie.duration }} min</p>
+        <p class="card-text">{{ movie.description|truncatechars:120 }}</p>
+        <a href="{% url 'movies:detail' movie.pk %}" class="btn btn-primary btn-sm">View showtimes</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No movies yet. Run <code>python manage.py seed_data</code>.</p>
+  {% endfor %}
+</div>
+{% endblock %}
