@@ -1,4 +1,604 @@
-/* Base styles — Member 5 (Frontend) can extend seat map styles here */
+/* Base styles */
 body {
     min-height: 100vh;
+}
+
+/* ==================================
+   Cinema Seat Booking
+   Frontend Module
+================================== */
+.cinema-panel {
+    background: #111827;
+    color: #f8fafc;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+.cinema-panel h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+.cinema-subtitle { color: #94a3b8; }
+.available-count { color: #4ade80; font-size: 14px; }
+.back-link { text-decoration: none; font-weight: 500; }
+
+/* Cinema screen */
+.cinema-screen {
+    width: 65%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 10px;
+    text-align: center;
+    letter-spacing: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+    border-top: 5px solid #e2e8f0;
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 -10px 30px rgba(255, 255, 255, 0.1);
+}
+
+/* Seat layout */
+.seat-map { overflow-x: auto; padding-bottom: 10px; }
+.seat-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    min-width: max-content;
+}
+.row-label { width: 25px; color: #94a3b8; }
+.cinema-seat {
+    width: 50px;
+    height: 45px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.cinema-seat:nth-child(5) { margin-right: 18px; }
+.cinema-seat:not(:disabled):hover { transform: translateY(-3px); }
+
+/* Seat statuses */
+.available {
+    background: #123b32;
+    border-color: #34d399;
+    color: #6ee7b7;
+}
+.vip {
+    background: #422f15;
+    border-color: #f59e0b;
+    color: #fcd34d;
+}
+.booked, .cinema-seat.booked {
+    background: #475569;
+    border-color: #64748b;
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+.selected, .cinema-seat.selected {
+    background: #e11d48;
+    border-color: #fb7185;
+    color: white;
+}
+
+/* Legend */
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 30px 0;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+.seat-legend span { display: flex; align-items: center; gap: 6px; }
+.legend-box {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border: 1px solid;
+    border-radius: 4px;
+}
+
+/* Booking summary */
+.booking-summary {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #1e293b;
+    border-radius: 14px;
+}
+.booking-summary small { color: #94a3b8; }
+.booking-summary h3 { font-size: 21px; margin: 8px 0 18px; }
+.booking-summary .btn { padding: 12px; font-weight: 600; border-radius: 8px; }
+#booking-message { font-size: 14px; }
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .cinema-panel { padding: 16px; }
+    .cinema-seat { width: 34px; height: 36px; font-size: 10px; }
+    .seat-row { gap: 4px; }
+    .cinema-seat:nth-child(5) { margin-right: 8px; }
+    .seat-legend { gap: 10px; }
+}
+
+/* ==================================
+   GLOBAL CINEMA THEME
+================================== */
+
+:root {
+    --cinema-bg: #0b1120;
+    --cinema-surface: #111827;
+    --cinema-card: #1e293b;
+    --cinema-primary: #e11d48;
+    --cinema-text: #f8fafc;
+    --cinema-muted: #94a3b8;
+    --cinema-border: #334155;
+}
+
+body.cinema-theme {
+    background: var(--cinema-bg);
+    color: var(--cinema-text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation */
+
+.cinema-navbar {
+    background: var(--cinema-surface);
+    border-bottom: 1px solid var(--cinema-border);
+    padding: 18px 0;
+}
+
+.cinema-brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.cinema-brand span {
+    color: var(--cinema-primary);
+}
+
+.cinema-navbar .nav-link {
+    color: #cbd5e1;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.cinema-navbar .nav-link:hover {
+    color: #fb7185;
+}
+
+.username {
+    color: #f8fafc;
+    font-size: 13px;
+    background: #334155;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.cinema-main {
+    flex: 1;
+    padding-top: 32px;
+    padding-bottom: 60px;
+}
+
+/* Buttons */
+
+.cinema-theme .btn-danger {
+    background: #e11d48;
+    border-color: #e11d48;
+}
+
+.cinema-theme .btn-danger:hover {
+    background: #be123c;
+    border-color: #be123c;
+}
+
+.cinema-theme .btn-primary {
+    background: #e11d48;
+    border-color: #e11d48;
+}
+
+.cinema-theme .btn-primary:hover {
+    background: #be123c;
+    border-color: #be123c;
+}
+
+/* Home hero */
+
+.cinema-hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(225, 29, 72, 0.28),
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #111827,
+            #1e293b
+        );
+
+    border: 1px solid var(--cinema-border);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    color: #fb7185;
+}
+
+.cinema-hero h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 20px 0;
+}
+
+.cinema-hero p {
+    color: var(--cinema-muted);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+/* Feature cards */
+
+.cinema-features {
+    padding-top: 70px;
+}
+
+.feature-card {
+    background: var(--cinema-surface);
+    border: 1px solid var(--cinema-border);
+    border-radius: 16px;
+    padding: 30px;
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #e11d48;
+}
+
+.feature-number {
+    display: inline-block;
+    color: #fb7185;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: var(--cinema-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* Existing Bootstrap pages */
+
+.cinema-theme .bg-white {
+    background-color: var(--cinema-surface) !important;
+}
+
+.cinema-theme .card,
+.cinema-theme .list-group-item {
+    background-color: var(--cinema-surface);
+    border-color: var(--cinema-border);
+    color: var(--cinema-text);
+}
+
+.cinema-theme .text-muted {
+    color: var(--cinema-muted) !important;
+}
+
+.cinema-theme .back-link {
+    color: #fb7185;
+}
+
+/* Footer */
+
+.cinema-footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--cinema-border);
+    background: var(--cinema-surface);
+    color: var(--cinema-muted);
+}
+
+.cinema-footer h5 {
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: white;
+    font-weight: 700;
+}
+
+.cinema-footer p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.cinema-footer small {
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .cinema-hero {
+        padding: 30px;
+        min-height: 350px;
+    }
+
+    .cinema-brand {
+        font-size: 18px;
+    }
+
+    .cinema-features {
+        padding-top: 40px;
+    }
+
+    .hero-actions .btn {
+        font-size: 14px;
+    }
+
+}
+
+/* Movie catalog and showtime selection */
+.catalog-heading { margin: 12px 0 32px; }
+.catalog-heading h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; margin: 12px 0 8px; }
+.catalog-heading p, .movie-detail-copy p { color: var(--cinema-muted); line-height: 1.7; }
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 340px)); gap: 24px; }
+.movie-card { display: flex; flex-direction: column; border: 1px solid var(--cinema-border); background: var(--cinema-surface); border-radius: 18px; overflow: hidden; transition: border-color .2s, transform .2s; }
+.movie-card:hover { border-color: #fb7185; transform: translateY(-3px); }
+.movie-art { min-height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; color: #cbd5e1; position: relative; }
+.art-blue { background: radial-gradient(ellipse at 25% 15%, #284a7d, transparent 70%), linear-gradient(150deg,#172554,#0b1120); }
+.art-red { background: radial-gradient(ellipse at 80% 10%, #7a2546, transparent 70%), linear-gradient(150deg,#451a35,#111827); }
+.art-caption, .art-index { font-size: 11px; letter-spacing: 3px; font-weight: 700; }
+.art-index { color: #cbd5e1; opacity: .8; }
+.movie-card-content { padding: 24px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.movie-duration { color: #cbd5e1; background: #263449; border: 1px solid #41516a; border-radius: 99px; padding: 5px 11px; font-size: 12px; display: inline-block; }
+.movie-card h2 { font-size: 23px; font-weight: 700; margin: 15px 0 10px; overflow-wrap: anywhere; }
+.movie-card p { color: var(--cinema-muted); line-height: 1.6; margin-bottom: 24px; }
+.movie-card .btn { width: 100%; padding: 11px; }
+.movie-detail-panel { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0,1fr); gap: 32px; border: 1px solid var(--cinema-border); border-radius: 18px; padding: 24px; background: var(--cinema-surface); align-items: center; }
+.detail-art { border-radius: 12px; min-height: 290px; }
+.movie-detail-copy h1 { font-size: clamp(26px, 4vw, 44px); font-weight: 800; margin: 12px 0 16px; overflow-wrap: anywhere; }
+.showtime-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 240px)); gap: 16px; }
+.showtime-card { padding: 22px; border: 1px solid var(--cinema-border); background: var(--cinema-surface); border-radius: 14px; }
+.showtime-clock { font-weight: 800; font-size: 30px; color: #fb7185; }
+.showtime-date { color: var(--cinema-text); font-size: 14px; margin: 8px 0; }
+.showtime-day { margin-bottom: 32px; }
+.day-heading { color: #cbd5e1; margin-bottom: 16px; }
+.schedule-list { display: grid; gap: 12px; }
+.schedule-row { display: flex; align-items: center; gap: 24px; padding: 20px 24px; background: var(--cinema-surface); border: 1px solid var(--cinema-border); border-radius: 12px; }
+.schedule-time { font-size: 26px; font-weight: 800; color: #fb7185; font-variant-numeric: tabular-nums; min-width: 90px; }
+.schedule-movie { flex: 1; min-width: 0; }
+.schedule-movie h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; overflow-wrap: anywhere; }
+.schedule-movie p { color: var(--cinema-muted); margin: 0; font-size: 14px; }
+.catalog-empty { border: 1px dashed var(--cinema-border); color: var(--cinema-muted); padding: 24px; border-radius: 12px; }
+@media (max-width: 600px) {
+    .movie-detail-panel { grid-template-columns: 1fr; padding: 16px; gap: 20px; }
+    .detail-art { min-height: 200px; }
+    .schedule-row { flex-wrap: wrap; gap: 12px; padding: 16px; }
+    .schedule-time { min-width: 70px; font-size: 23px; }
+    .schedule-row .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .movie-card, .feature-card, .cinema-seat { transition: none; }
+    .movie-card:hover, .feature-card:hover, .cinema-seat:not(:disabled):hover { transform: none; }
+}
+
+/* ==================================
+   AUTHENTICATION PAGES
+================================== */
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 30px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--cinema-surface);
+    border: 1px solid var(--cinema-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 15px 0 10px;
+}
+
+.auth-header p {
+    font-size: 14px;
+    color: var(--cinema-muted);
+}
+
+/* Form fields */
+
+.auth-form p {
+    margin-bottom: 20px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+.auth-form input:not([type="hidden"]) {
+    width: 100%;
+    background: var(--cinema-bg);
+    color: var(--cinema-text);
+    border: 1px solid var(--cinema-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-form input:focus {
+    border-color: var(--cinema-primary);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
+}
+
+/* Validation and help text */
+
+.auth-form .helptext {
+    display: block;
+    color: var(--cinema-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.auth-form ul {
+    color: var(--cinema-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    padding-left: 20px;
+}
+
+.auth-form .errorlist {
+    background: rgba(225, 29, 72, 0.1);
+    color: #fda4af;
+    padding: 12px 12px 12px 30px;
+    border: 1px solid #9f1239;
+    border-radius: 8px;
+}
+
+/* Submit button */
+
+.auth-form .btn {
+    padding: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+/* Bottom links */
+
+.auth-footer {
+    text-align: center;
+    border-top: 1px solid var(--cinema-border);
+    padding-top: 24px;
+    margin-top: 30px;
+    color: var(--cinema-muted);
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #fb7185;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    .auth-card {
+        padding: 24px;
+    }
+
+    .auth-header h1 {
+        font-size: 26px;
+    }
+}
+
+/* SHOW / HIDE PASSWORD*/
+
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.auth-form .password-wrapper input {
+    padding-right: 50px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    padding: 5px;
+
+    color: #94a3b8;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #fb7185;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #fb7185;
+    border-radius: 4px;
+}
+
+.password-toggle svg {
+    pointer-events: none;
 }

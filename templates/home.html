@@ -1,11 +1,118 @@
+
 {% extends "base.html" %}
 
-{% block title %}Home - Cinema Ticket Booking System{% endblock %}
+{% block title %}Home - Cinema Booking{% endblock %}
 
 {% block content %}
-<div class="p-4 bg-white rounded shadow-sm">
-    <h1 class="h3 mb-2">Cinema Ticket Booking System</h1>
-    <p class="text-muted">Browse movies, pick a showtime and choose your seat.</p>
-    <a href="{% url 'movies:list' %}" class="btn btn-primary">Browse movies</a>
-</div>
+
+<section class="cinema-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-eyebrow">
+            YOUR CINEMA EXPERIENCE
+        </span>
+
+        <h1>
+            Big screen.<br>
+            Great moments.
+        </h1>
+
+        <p>
+            Discover your favorite movies,
+            choose the perfect seat and enjoy
+            a seamless cinema booking experience.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{% url 'movies:list' %}"
+               class="btn btn-danger btn-lg">
+
+                Browse Movies
+
+            </a>
+
+            <a href="{% url 'showtimes:list' %}"
+               class="btn btn-outline-light btn-lg">
+
+                View Showtimes
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cinema-features">
+
+    <div class="text-center mb-5">
+
+        <h2>Book your ticket in 3 steps</h2>
+
+        <p class="text-muted">
+            Simple, fast and convenient.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <span class="feature-number">01</span>
+
+                <h3>Choose a Movie</h3>
+
+                <p>
+                    Browse available movies and
+                    find your favorite one.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <span class="feature-number">02</span>
+
+                <h3>Select Showtime</h3>
+
+                <p>
+                    Pick a suitable date,
+                    time and cinema room.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <span class="feature-number">03</span>
+
+                <h3>Book Your Seat</h3>
+
+                <p>
+                    Select an available seat
+                    and confirm your booking.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

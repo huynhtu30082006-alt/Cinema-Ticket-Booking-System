@@ -1,21 +1,31 @@
 {% extends "base.html" %}
 {% block title %}Movies - Cinema Booking{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">Now showing</h1>
-<div class="row g-3">
-  {% for movie in movies %}
-  <div class="col-md-4">
-    <div class="card h-100 shadow-sm">
-      <div class="card-body">
-        <h2 class="h5 card-title">{{ movie.title }}</h2>
-        <p class="text-muted small mb-2">{{ movie.duration }} min</p>
-        <p class="card-text">{{ movie.description|truncatechars:120 }}</p>
-        <a href="{% url 'movies:detail' movie.pk %}" class="btn btn-primary btn-sm">View showtimes</a>
-      </div>
-    </div>
-  </div>
-  {% empty %}
-  <p class="text-muted">No movies yet. Run <code>python manage.py seed_data</code>.</p>
-  {% endfor %}
+<header class="catalog-heading">
+    <span class="hero-eyebrow">THE BIG SCREEN</span>
+    <h1>Now Showing</h1>
+    <p>Discover your next cinema experience.</p>
+</header>
+<div class="catalog-grid">
+    {% for movie in movies %}
+    <article class="movie-card">
+        <div class="movie-art {% cycle 'art-blue' 'art-red' %}" aria-hidden="true">
+            <span class="art-caption">CINEMA COLLECTION</span>
+            <svg width="82" height="82" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+                <rect x="10" y="20" width="44" height="33" rx="4"/>
+                <path d="M10 31h44M10 20l41-10 3 10M21 17l8 10M38 13l8 10M23 37l14 7-14 7z"/>
+            </svg>
+            <span class="art-index">FILM {{ forloop.counter|stringformat:"02d" }}</span>
+        </div>
+        <div class="movie-card-content">
+            <span class="movie-duration">{{ movie.duration }} min</span>
+            <h2>{{ movie.title }}</h2>
+            <p>{{ movie.description|default:"Movie information coming soon."|truncatechars:150 }}</p>
+            <a href="{% url 'movies:detail' movie.pk %}" class="btn btn-danger mt-auto">View Showtimes &rarr;</a>
+        </div>
+    </article>
+    {% empty %}
+    <p class="catalog-empty">No movies are available yet.</p>
+    {% endfor %}
 </div>
 {% endblock %}

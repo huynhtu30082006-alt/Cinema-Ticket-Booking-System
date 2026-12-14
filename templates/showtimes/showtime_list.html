@@ -1,15 +1,29 @@
 {% extends "base.html" %}
 {% block title %}Showtimes - Cinema Booking{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">Upcoming showtimes</h1>
-<ul class="list-group">
-  {% for s in showtimes %}
-  <li class="list-group-item d-flex justify-content-between align-items-center">
-    <span><strong>{{ s.movie.title }}</strong> &middot; {{ s.start_time|date:"D d/m/Y H:i" }} &middot; {{ s.room.name }}</span>
-    <a href="{% url 'showtimes:detail' s.pk %}" class="btn btn-sm btn-primary">Select seats</a>
-  </li>
-  {% empty %}
-  <li class="list-group-item text-muted">No upcoming showtimes.</li>
-  {% endfor %}
-</ul>
+<header class="catalog-heading">
+    <span class="hero-eyebrow">PLAN YOUR VISIT</span>
+    <h1>Upcoming Showtimes</h1>
+    <p>Find a screening and reserve your favorite seat.</p>
+</header>
+{% regroup showtimes by start_time|date:"Y-m-d" as days %}
+{% for day in days %}
+<section class="showtime-day">
+    <h2 class="h5 day-heading">{{ day.list.0.start_time|date:"l, d/m/Y" }}</h2>
+    <div class="schedule-list">
+        {% for s in day.list %}
+        <article class="schedule-row">
+            <div class="schedule-time">{{ s.start_time|date:"H:i" }}</div>
+            <div class="schedule-movie">
+                <h3>{{ s.movie.title }}</h3>
+                <p>{{ s.room.name }} &middot; {{ s.movie.duration }} min</p>
+            </div>
+            <a href="{% url 'showtimes:detail' s.pk %}" class="btn btn-danger">Select Seats &rarr;</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% empty %}
+<p class="catalog-empty">No upcoming showtimes.</p>
+{% endfor %}
 {% endblock %}
