@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+{% load static l10n %}
+
+{% block title %}
+Seats - {{ showtime.movie.title }}
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'movies:detail' showtime.movie_id %}"
+   class="back-link">
+    &larr; Back to movie
+</a>
+
+<div class="cinema-panel mt-3">
+
+    <h1>{{ showtime.movie.title }}</h1>
+
+    <p class="cinema-subtitle">
+        {{ showtime.start_time|date:"D d/m/Y H:i" }}
+        · {{ showtime.room.name }}
+    </p>
+
+    <p class="available-count" id="available-count">
+        {{ available }}/{{ total }} seats available
+    </p>
+
+    <div class="cinema-screen">SCREEN</div>
+
+    <div class="seat-map">
+
+        {% for row, seats in rows %}
+
+        <div class="seat-row">
+
+            <span class="row-label">{{ row }}</span>
+
+            {% for ss in seats %}
+
+            <button
+                type="button"
+                class="cinema-seat
+                {% if ss.status == 'BOOKED' %}
+                    booked
+                {% elif ss.seat.seat_type == 'VIP' %}
+                    vip
+                {% else %}
+                    available
+                {% endif %}"
+
+                data-showseat-id="{{ ss.id }}"
+                data-seat-number="{{ ss.seat.seat_number }}"
+                data-price="{{ ss.price|unlocalize }}"
+                data-seat-type="{{ ss.seat.seat_type }}"
+                aria-pressed="false"
+
+                {% if ss.status == 'BOOKED' %}
+                    disabled
+                {% endif %}
+            >
+                {{ ss.seat.seat_number }}
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+        {% empty %}
+        <p>No seats available for this showtime.</p>
+        {% endfor %}
+
+    </div>
+
+    <div class="seat-legend">
+        <span><i class="legend-box available"></i> Standard</span>
+        <span><i class="legend-box vip"></i> VIP</span>
+        <span><i class="legend-box booked"></i> Booked</span>
+        <span><i class="legend-box selected"></i> Selected</span>
+    </div>
+
+    <div class="booking-summary">
+
+        <div>
+            <small>Selected seat</small>
+            <h3 id="selected-seat">None</h3>
+        </div>
+
+        <div>
+            <small>Total price</small>
+            <h3 id="total-price">0 VND</h3>
+        </div>
+
+        <form id="booking-form"
+              data-booking-url="{% url 'bookings:api_book' %}"
+              data-seats-url="{% url 'showtimes:api_seats' showtime.pk %}">
+
+            {% csrf_token %}
+
+            {% if user.is_authenticated %}
+
+            <button type="submit"
+                    id="book-button"
+                    class="btn btn-danger w-100"
+                    disabled>
+                Confirm Booking
+            </button>
+
+            {% else %}
+
+            <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}"
+               class="btn btn-danger w-100">
+                Login to book
+            </a>
+
+            {% endif %}
+
+        </form>
+
+        <div id="booking-message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/booking.js' %}"></script>
+{% endblock %}

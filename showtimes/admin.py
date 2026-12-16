@@ -1,3 +1,5 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Room, Seat, ShowSeat, Showtime
+
+admin.site.register([Room, Seat, Showtime, ShowSeat])

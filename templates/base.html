@@ -1,40 +1,160 @@
+
 {% load static %}
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Cinema Ticket Booking System{% endblock %}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block title %}Cinema Booking{% endblock %}
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
     {% block extra_css %}{% endblock %}
+
 </head>
-<body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="{% url 'home' %}">Cinema Booking</a>
-            <div class="navbar-nav ms-auto">
+
+<body class="cinema-theme">
+
+    <!-- Navigation -->
+
+    <nav class="navbar navbar-dark cinema-navbar">
+
+        <div class="container gap-3">
+
+            <a class="navbar-brand cinema-brand"
+               href="{% url 'home' %}">
+
+                CINEMA<span>BOOKING</span>
+
+            </a>
+
+            <div class="navbar-nav ms-auto flex-row
+                        flex-wrap align-items-center gap-3">
+
+                <a class="nav-link"
+                   href="{% url 'home' %}">
+                    Home
+                </a>
+
+                <a class="nav-link"
+                   href="{% url 'movies:list' %}">
+                    Movies
+                </a>
+
+                <a class="nav-link"
+                   href="{% url 'showtimes:list' %}">
+                    Showtimes
+                </a>
+
                 {% if user.is_authenticated %}
-                    <span class="navbar-text text-light me-3">{{ user.username }}</span>
+
+                    <span class="username">
+                        {{ user.username }}
+                    </span>
+
+                    <form method="post"
+                          action="{% url 'accounts:logout' %}"
+                          class="m-0">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-outline-light btn-sm">
+                            Logout
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a class="nav-link"
+                       href="{% url 'accounts:login' %}">
+                        Login
+                    </a>
+
+                    <a class="btn btn-danger btn-sm"
+                       href="{% url 'accounts:register' %}">
+                        Register
+                    </a>
+
                 {% endif %}
+
             </div>
+
         </div>
+
     </nav>
 
-    <main class="container pb-5">
+    <!-- Main content -->
+
+    <main class="container cinema-main">
+
         {% if messages %}
+
             {% for message in messages %}
-                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+
+                <div class="alert
+                    {% if message.level == 40 %}
+                        alert-danger
+                    {% else %}
+                        alert-{{ message.tags|default:'info' }}
+                    {% endif %}
+                    alert-dismissible fade show"
+                    role="alert">
+
                     {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
                 </div>
+
             {% endfor %}
+
         {% endif %}
 
         {% block content %}{% endblock %}
+
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Footer -->
+
+    <footer class="cinema-footer">
+
+        <div class="container text-center">
+
+            <h5>CINEMA BOOKING</h5>
+
+            <p>
+                Database Concurrency Control Project
+            </p>
+
+            <small>
+                Cinema Ticket Booking System
+            </small>
+
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script src="{% static 'js/password-toggle.js' %}"></script>    
     {% block extra_js %}{% endblock %}
+
 </body>
+
 </html>

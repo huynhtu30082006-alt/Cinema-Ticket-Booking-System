@@ -1,7 +1,12 @@
 from django.urls import path
 
-app_name = 'accounts'
+from . import views
+
+app_name = "accounts"
 
 urlpatterns = [
-    # Member 3: add login / logout routes here
+    path("login/", views.CinemaLoginView.as_view(), name="login"),
+    path("logout/", views.CinemaLogoutView.as_view(), name="logout"),
+    path("register/", views.register, name="register"),
+    path("api/me/", views.api_me, name="api_me"),
 ]
